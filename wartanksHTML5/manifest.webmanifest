@@ -1,0 +1,12 @@
+{
+  "name": "War Tanks Home Screen",
+  "short_name": "War Tanks Home Screen",
+  "id": "com.example.gamename",
+  "description": "",
+  "orientation": "any",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}
