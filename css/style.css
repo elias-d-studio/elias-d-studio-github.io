@@ -34,7 +34,8 @@ body.war-tanks-page nav {
   background-color: #909d57;
 }
 
-body.war-tanks-page .game-embed {
+body.war-tanks-page .game-embed,
+body.war-tanks-page .trailer-embed {
   display: block;
   width: 100%;
   max-width: 800px;
