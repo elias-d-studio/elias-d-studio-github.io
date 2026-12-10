@@ -26,6 +26,14 @@ body {
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 
+body.war-tanks-page {
+  background-color: #b4b4b4;
+}
+
+body.war-tanks-page nav {
+  background-color: #909d57;
+}
+
 header {
   padding: 60px 30px 20px;
 }
@@ -65,6 +73,10 @@ img {
   max-width: 300px;
   border-radius: 5%;
   border: 3px solid var(--image-border);
+}
+
+.war-tanks-logo {
+  border: none;
 }
 
 p {
@@ -311,5 +323,13 @@ html.inferno-theme #cursor-ribbon {
 
 #secret-help p {
   font-size: 13px;
+}
+
+body.war-tanks-page * {
+  border-radius: 0;
+}
+
+body.war-tanks-page label[for="dark-mode-toggle"]::before {
+  border-radius: 0;
 }
 

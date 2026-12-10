@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="War Tanks Home Page">
+    <title>War Tanks Game</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body class="war-tanks-page">
+    <input type="checkbox" id="dark-mode-toggle">
+    <label for="dark-mode-toggle">🌙 Dark mode</label>
+
+    <header>
+      <nav>
+        <button id="menu-toggle" aria-label="Open menu">☰</button>
+        <div id="nav-links">
+          <a href="index.html">Portfolio</a>
+          <a href="wartankshome.html">War Tanks Home</a>
+          <a href="poster.html">Poster</a>
+          <a href="howtoplay.html">How to Play</a>
+          <a href="download.html">Download</a>
+        </div>
+      </nav>
+      <img class="war-tanks-logo" src="images/War Tanks Logo.png" alt="War Tanks logo">
+    </header>
+
+    <main>
+      <p><strong>Created by Elias D. and Navraj Dulay</strong></p>
+      <img
+        src="images/Screenshot 2026-12-09 at 5.33.01 PM.png"
+        alt="War Tanks screenshot"
+      >
+
+      <h2>About</h2>
+      <p>
+        A fast-paced platformer where you race against time to reach the top of
+        a crumbling tower. Jump, dodge, and stomp your way past obstacles and
+        enemies. Can you escape before the tower falls?
+      </p>
+
+      <h2>Team Credits</h2>
+      <ul>
+        <li>Creative Director: Elias</li>
+        <li>Programmer: Jordan</li>
+        <li>Artist: Sam</li>
+      </ul>
+
+      <h2>Gameplay</h2>
+      <img src="screenshot1.jpg" alt="Gameplay">
+      <img src="images/" alt="Boss fight">
+
+      <h2>Trailer</h2>
+      <video
+        controls
+        preload="metadata"
+        poster="thumbnail.jpg"
+        style="width: 100%; max-width: 800px; height: auto;"
+      >
+        <source src="videos/War Tanks Trailer.mp4" type="video/mp4">
+        <source src="videos/my-video.webm" type="video/webm">
+        Your browser does not support the HTML5 video tag.
+      </video>
+
+      <h2>Play Now</h2>
+      <iframe
+        class="game-embed"
+        src="./tower_escape/"
+        title="Tower Escape Game"
+      ></iframe>
+      <p>
+        <a href="https://github.com/username/tower_escape/archive/main.zip" download>
+          Download Game (ZIP)
+        </a>
+      </p>
+      <p><a href="../">← Back to Portfolio</a></p>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Elias D.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
