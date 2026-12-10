@@ -351,3 +351,20 @@ body.war-tanks-page label[for="dark-mode-toggle"]::before {
   border-radius: 0;
 }
 
+body.war-tanks-page .war-tanks-poster {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 25px auto;
+  border: 3px solid var(--image-border);
+  border-radius: 4px;
+}
+body.war-tanks-page .war-tanks-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  margin: 30px auto;
+  border: 3px solid var(--image-border);
+}
