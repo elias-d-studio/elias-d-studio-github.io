@@ -1,35 +1,32 @@
-console.log("script.js is connected!");
+"use strict";
 
-const bioHeading = document.querySelector("#bio-heading");
-console.log(bioHeading);
-
-// YOUR FACT BUTTON
+// Reveal About page information
 const factBtn = document.querySelector("#fact-btn");
 const funFact = document.querySelector("#fun-fact");
 
 if (factBtn && funFact) {
-    factBtn.addEventListener("click", function () {
-        funFact.style.display = "block";
-    });
+  factBtn.addEventListener("click", () => {
+    funFact.hidden = false;
+  });
 }
 
-
-// YOUR MOVIE BUTTON
 const movieBtn = document.querySelector("#movie-btn");
 const favShow = document.querySelector("#fav-show");
 
 if (movieBtn && favShow) {
-    movieBtn.addEventListener("click", function () {
-        favShow.style.display = "block";
-    });
+  movieBtn.addEventListener("click", () => {
+    favShow.hidden = false;
+  });
 }
 
 const skillPills = document.querySelectorAll(".skill-pill");
 
-skillPills.forEach(function (pill) {
-  pill.addEventListener("click", function () {
+skillPills.forEach((pill) => {
+  pill.addEventListener("click", () => {
     const detail = pill.querySelector(".skill-detail");
-    detail.style.display = "inline";
+    if (detail) {
+      detail.hidden = false;
+    }
   });
 });
 
@@ -37,29 +34,17 @@ skillPills.forEach(function (pill) {
 const toggle = document.getElementById("dark-mode-toggle");
 
 if (toggle) {
+  const savedTheme = localStorage.getItem("theme");
+  const isDark = savedTheme === "dark";
 
-    const savedTheme = localStorage.getItem("theme");
+  document.documentElement.classList.toggle("dark", isDark);
+  toggle.checked = isDark;
 
-    if (savedTheme === "dark") {
-        document.documentElement.classList.add("dark");
-        toggle.checked = true;
-    } else {
-        document.documentElement.classList.remove("dark");
-        toggle.checked = false;
-    }
-
-    toggle.addEventListener("change", function () {
-
-        if (toggle.checked) {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-        } else {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-        }
-
-    });
-
+  toggle.addEventListener("change", () => {
+    const useDarkTheme = toggle.checked;
+    document.documentElement.classList.toggle("dark", useDarkTheme);
+    localStorage.setItem("theme", useDarkTheme ? "dark" : "light");
+  });
 }
 
 // DARK MODE CURSOR LIGHT RAY
@@ -71,8 +56,6 @@ document.body.appendChild(ribbonCanvas);
 const ribbonCtx = ribbonCanvas.getContext("2d");
 
 let ribbonPoints = [];
-let mouseX = 0;
-let mouseY = 0;
 let isMoving = false;
 let stopTimer;
 
@@ -84,29 +67,23 @@ function resizeRibbon() {
 resizeRibbon();
 window.addEventListener("resize", resizeRibbon);
 
-document.addEventListener("mousemove", function (event) {
+document.addEventListener("mousemove", (event) => {
+  isMoving = true;
+  clearTimeout(stopTimer);
 
-    // Farther down-right from the cursor
-    mouseX = event.clientX + 18;
-    mouseY = event.clientY + 18;
+  stopTimer = setTimeout(() => {
+    isMoving = false;
+  }, 80);
 
-    isMoving = true;
+  ribbonPoints.push({
+    x: event.clientX + 18,
+    y: event.clientY + 18,
+    life: 1
+  });
 
-    clearTimeout(stopTimer);
-
-    stopTimer = setTimeout(function () {
-        isMoving = false;
-    }, 80);
-
-    ribbonPoints.push({
-        x: mouseX,
-        y: mouseY,
-        life: 1
-    });
-
-    if (ribbonPoints.length > 20) {
-        ribbonPoints.shift();
-    }
+  if (ribbonPoints.length > 20) {
+      ribbonPoints.shift();
+  }
 });
 
 function drawRibbon() {
@@ -307,21 +284,21 @@ const secretHelpBtn = document.querySelector("#secret-help-btn");
 const secretHelp = document.querySelector("#secret-help");
 
 if (secretHelpBtn && secretHelp) {
+  secretHelpBtn.addEventListener("click", () => {
+    const isOpen = !secretHelp.hidden;
 
-    secretHelpBtn.addEventListener("click", function () {
+    secretHelp.hidden = isOpen;
+    secretHelpBtn.textContent = isOpen ? "↓" : "↑";
+    secretHelpBtn.setAttribute("aria-expanded", String(!isOpen));
+  });
+}
 
-        const isOpen = secretHelp.style.display === "block";
+const gameNewTabBtn = document.querySelector("#game-new-tab-btn");
+const gameFrame = document.querySelector("#game-frame");
 
-        if (isOpen) {
-            secretHelp.style.display = "none";
-            secretHelpBtn.textContent = "↓";
-            secretHelpBtn.setAttribute("aria-expanded", "false");
-        } else {
-            secretHelp.style.display = "block";
-            secretHelpBtn.textContent = "↑";
-            secretHelpBtn.setAttribute("aria-expanded", "true");
-        }
-
+if (gameNewTabBtn && gameFrame) {
+    gameNewTabBtn.addEventListener("click", function () {
+        const gameUrl = new URL(gameFrame.src, window.location.href).href;
+        window.open(gameUrl, "_blank", "noopener,noreferrer");
     });
-
 }

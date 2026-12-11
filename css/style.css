@@ -368,3 +368,129 @@ body.war-tanks-page .war-tanks-screenshot {
   margin: 30px auto;
   border: 3px solid var(--image-border);
 }
+
+body.war-tanks-page .game-container {
+  text-align: center;
+}
+
+#game-new-tab-btn {
+  display: inline-block;
+  margin: 10px auto 0;
+  padding: 12px 20px;
+  background-color: #909d57;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 6px;
+  font-family: "Commissioner", sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#game-new-tab-btn:hover {
+  background-color: #b1bf68;
+}
+
+/* Download section styles */
+body.war-tanks-page .download-section {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 3px solid #111111;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 #111111;
+}
+
+body.war-tanks-page .download-section h2 {
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+body.war-tanks-page .download-button {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 14px 22px;
+  background-color: #909d57;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #111111;
+  font-family: "Commissioner", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.war-tanks-page .download-button:hover {
+  background-color: #b1bf68;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111111;
+}
+
+body.war-tanks-page .download-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+body.war-tanks-page .download-button span {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+body.war-tanks-page .file-info {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+body.war-tanks-page .back-to-portfolio {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 12px 20px;
+  background-color: #909d57;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #111111;
+  font-family: "Commissioner", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.war-tanks-page .back-to-portfolio:hover {
+  background-color: #b1bf68;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111111;
+}
+
+body.war-tanks-page .back-to-portfolio:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skills-list {
+  padding: 0;
+  list-style: none;
+}
+
+.skill-pill {
+  display: inline-block;
+  margin: 6px;
+  padding: 10px 14px;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--image-border);
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.skill-detail {
+  margin-left: 4px;
+}
