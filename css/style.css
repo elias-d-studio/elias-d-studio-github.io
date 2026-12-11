@@ -27,11 +27,32 @@ body {
 }
 
 body.war-tanks-page {
-  background-color: #b4b4b4;
+  --war-bg: #b4b4b4;
+  --war-nav-bg: #909d57;
+  --war-panel-bg: rgba(255, 255, 255, 0.55);
+  --war-accent: #909d57;
+  --war-accent-hover: #b1bf68;
+  --war-border: #111111;
+  --war-text: #111111;
+  background-color: var(--war-bg);
+  color: var(--war-text);
 }
 
 body.war-tanks-page nav {
-  background-color: #909d57;
+  background-color: var(--war-nav-bg);
+  color: var(--war-text);
+}
+
+html.dark body.war-tanks-page {
+  --war-bg: #151811;
+  --war-nav-bg: #242a18;
+  --war-panel-bg: rgba(39, 46, 27, 0.92);
+  --war-accent: #75833f;
+  --war-accent-hover: #96a85a;
+  --war-border: #b3c27a;
+  --war-text: #f1f4e8;
+  background-color: var(--war-bg);
+  color: var(--war-text);
 }
 
 body.war-tanks-page .game-embed,
@@ -42,7 +63,7 @@ body.war-tanks-page .trailer-embed {
   height: auto;
   aspect-ratio: 16 / 9;
   box-sizing: border-box;
-  border: 0;
+  border: 3px solid var(--war-border);
   margin: 20px auto;
 }
 
@@ -357,7 +378,7 @@ body.war-tanks-page .war-tanks-poster {
   max-width: 900px;
   height: auto;
   margin: 25px auto;
-  border: 3px solid var(--image-border);
+  border: 3px solid var(--war-border);
   border-radius: 4px;
 }
 body.war-tanks-page .war-tanks-screenshot {
@@ -366,7 +387,7 @@ body.war-tanks-page .war-tanks-screenshot {
   max-width: 1000px;
   height: auto;
   margin: 30px auto;
-  border: 3px solid var(--image-border);
+  border: 3px solid var(--war-border);
 }
 
 body.war-tanks-page .game-container {
@@ -377,9 +398,9 @@ body.war-tanks-page .game-container {
   display: inline-block;
   margin: 10px auto 0;
   padding: 12px 20px;
-  background-color: #909d57;
-  color: #111111;
-  border: 2px solid #111111;
+  background-color: var(--war-accent);
+  color: var(--war-text);
+  border: 2px solid var(--war-border);
   border-radius: 6px;
   font-family: "Commissioner", sans-serif;
   font-size: 16px;
@@ -388,16 +409,16 @@ body.war-tanks-page .game-container {
 }
 
 #game-new-tab-btn:hover {
-  background-color: #b1bf68;
+  background-color: var(--war-accent-hover);
 }
 
 /* Download section styles */
 body.war-tanks-page .download-section {
   text-align: center;
-  background-color: rgba(255, 255, 255, 0.55);
-  border: 3px solid #111111;
+  background-color: var(--war-panel-bg);
+  border: 3px solid var(--war-border);
   border-radius: 4px;
-  box-shadow: 6px 6px 0 #111111;
+  box-shadow: 6px 6px 0 var(--war-border);
 }
 
 body.war-tanks-page .download-section h2 {
@@ -409,11 +430,11 @@ body.war-tanks-page .download-button {
   display: inline-block;
   margin: 12px 0;
   padding: 14px 22px;
-  background-color: #909d57;
-  color: #111111;
-  border: 2px solid #111111;
+  background-color: var(--war-accent);
+  color: var(--war-text);
+  border: 2px solid var(--war-border);
   border-radius: 4px;
-  box-shadow: 4px 4px 0 #111111;
+  box-shadow: 4px 4px 0 var(--war-border);
   font-family: "Commissioner", sans-serif;
   font-size: 16px;
   font-weight: 900;
@@ -423,14 +444,14 @@ body.war-tanks-page .download-button {
 }
 
 body.war-tanks-page .download-button:hover {
-  background-color: #b1bf68;
+  background-color: var(--war-accent-hover);
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #111111;
+  box-shadow: 6px 6px 0 var(--war-border);
 }
 
 body.war-tanks-page .download-button:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #111111;
+  box-shadow: 2px 2px 0 var(--war-border);
 }
 
 body.war-tanks-page .download-button span {
@@ -449,11 +470,11 @@ body.war-tanks-page .back-to-portfolio {
   display: inline-block;
   margin: 10px 0;
   padding: 12px 20px;
-  background-color: #909d57;
-  color: #111111;
-  border: 2px solid #111111;
+  background-color: var(--war-accent);
+  color: var(--war-text);
+  border: 2px solid var(--war-border);
   border-radius: 4px;
-  box-shadow: 4px 4px 0 #111111;
+  box-shadow: 4px 4px 0 var(--war-border);
   font-family: "Commissioner", sans-serif;
   font-size: 16px;
   font-weight: 900;
@@ -462,14 +483,14 @@ body.war-tanks-page .back-to-portfolio {
 }
 
 body.war-tanks-page .back-to-portfolio:hover {
-  background-color: #b1bf68;
+  background-color: var(--war-accent-hover);
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #111111;
+  box-shadow: 6px 6px 0 var(--war-border);
 }
 
 body.war-tanks-page .back-to-portfolio:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #111111;
+  box-shadow: 2px 2px 0 var(--war-border);
 }
 
 [hidden] {
