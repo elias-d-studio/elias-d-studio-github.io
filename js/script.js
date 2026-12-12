@@ -298,7 +298,8 @@ const gameFrame = document.querySelector("#game-frame");
 
 if (gameNewTabBtn && gameFrame) {
     gameNewTabBtn.addEventListener("click", function () {
-        const gameUrl = new URL(gameFrame.src, window.location.href).href;
-        window.open(gameUrl, "_blank", "noopener,noreferrer");
+        const gameUrl = new URL(gameFrame.src, window.location.href);
+        gameUrl.searchParams.set("fitToViewport", "true");
+        window.open(gameUrl.href, "_blank", "noopener,noreferrer");
     });
 }
