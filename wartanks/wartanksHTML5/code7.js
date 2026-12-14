@@ -219,13 +219,13 @@ gdjs.battle_32sceneCode.mapOfGDgdjs_9546battle_959532sceneCode_9546GDunbreakable
 gdjs.battle_32sceneCode.mapOfGDgdjs_9546battle_959532sceneCode_9546GDunbreakable_95959595blockObjects1Objects = Hashtable.newFrom({"unbreakable_block": gdjs.battle_32sceneCode.GDunbreakable_9595blockObjects1});
 gdjs.battle_32sceneCode.mapOfGDgdjs_9546battle_959532sceneCode_9546GDEnemyBulletObjects1Objects = Hashtable.newFrom({"EnemyBullet": gdjs.battle_32sceneCode.GDEnemyBulletObjects1});
 gdjs.battle_32sceneCode.mapOfGDgdjs_9546battle_959532sceneCode_9546GDunbreakable_95959595blockObjects1Objects = Hashtable.newFrom({"unbreakable_block": gdjs.battle_32sceneCode.GDunbreakable_9595blockObjects1});
-gdjs.battle_32sceneCode.asyncCallback28413068 = function (runtimeScene, asyncObjectsList) {
+gdjs.battle_32sceneCode.asyncCallback31958100 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.battle_32sceneCode.localVariables);
 {gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "dificulty scene", false);
 }
 gdjs.battle_32sceneCode.localVariables.length = 0;
 }
-gdjs.battle_32sceneCode.idToCallbackMap.set(28413068, gdjs.battle_32sceneCode.asyncCallback28413068);
+gdjs.battle_32sceneCode.idToCallbackMap.set(31958100, gdjs.battle_32sceneCode.asyncCallback31958100);
 gdjs.battle_32sceneCode.eventsList0 = function(runtimeScene) {
 
 {
@@ -235,20 +235,20 @@ gdjs.battle_32sceneCode.eventsList0 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.battle_32sceneCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(5), (runtimeScene) => (gdjs.battle_32sceneCode.asyncCallback28413068(runtimeScene, asyncObjectsList)), 28413068, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(5), (runtimeScene) => (gdjs.battle_32sceneCode.asyncCallback31958100(runtimeScene, asyncObjectsList)), 31958100, asyncObjectsList);
 }
 }
 
 }
 
 
-};gdjs.battle_32sceneCode.asyncCallback28414652 = function (runtimeScene, asyncObjectsList) {
+};gdjs.battle_32sceneCode.asyncCallback31959924 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.battle_32sceneCode.localVariables);
 {gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "dificulty scene", false);
 }
 gdjs.battle_32sceneCode.localVariables.length = 0;
 }
-gdjs.battle_32sceneCode.idToCallbackMap.set(28414652, gdjs.battle_32sceneCode.asyncCallback28414652);
+gdjs.battle_32sceneCode.idToCallbackMap.set(31959924, gdjs.battle_32sceneCode.asyncCallback31959924);
 gdjs.battle_32sceneCode.eventsList1 = function(runtimeScene) {
 
 {
@@ -258,7 +258,7 @@ gdjs.battle_32sceneCode.eventsList1 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.battle_32sceneCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(5), (runtimeScene) => (gdjs.battle_32sceneCode.asyncCallback28414652(runtimeScene, asyncObjectsList)), 28414652, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(5), (runtimeScene) => (gdjs.battle_32sceneCode.asyncCallback31959924(runtimeScene, asyncObjectsList)), 31959924, asyncObjectsList);
 }
 }
 
@@ -327,13 +327,13 @@ elseEventsChainSatisfied = true;
 
 }
 
-};gdjs.battle_32sceneCode.asyncCallback28421052 = function (runtimeScene, asyncObjectsList) {
+};gdjs.battle_32sceneCode.asyncCallback31965772 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.battle_32sceneCode.localVariables);
 {gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "dificulty scene", false);
 }
 gdjs.battle_32sceneCode.localVariables.length = 0;
 }
-gdjs.battle_32sceneCode.idToCallbackMap.set(28421052, gdjs.battle_32sceneCode.asyncCallback28421052);
+gdjs.battle_32sceneCode.idToCallbackMap.set(31965772, gdjs.battle_32sceneCode.asyncCallback31965772);
 gdjs.battle_32sceneCode.eventsList3 = function(runtimeScene) {
 
 {
@@ -343,7 +343,7 @@ gdjs.battle_32sceneCode.eventsList3 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.battle_32sceneCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(5), (runtimeScene) => (gdjs.battle_32sceneCode.asyncCallback28421052(runtimeScene, asyncObjectsList)), 28421052, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(5), (runtimeScene) => (gdjs.battle_32sceneCode.asyncCallback31965772(runtimeScene, asyncObjectsList)), 31965772, asyncObjectsList);
 }
 }
 
