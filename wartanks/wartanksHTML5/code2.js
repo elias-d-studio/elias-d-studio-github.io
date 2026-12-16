@@ -193,12 +193,12 @@ gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects3= [];
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects4= [];
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects5= [];
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects6= [];
-gdjs.Boss_32FightCode.GDWayPointObjects1= [];
-gdjs.Boss_32FightCode.GDWayPointObjects2= [];
-gdjs.Boss_32FightCode.GDWayPointObjects3= [];
-gdjs.Boss_32FightCode.GDWayPointObjects4= [];
-gdjs.Boss_32FightCode.GDWayPointObjects5= [];
-gdjs.Boss_32FightCode.GDWayPointObjects6= [];
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects1= [];
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects2= [];
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects3= [];
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects4= [];
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects5= [];
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects6= [];
 gdjs.Boss_32FightCode.GDUpMarkerObjects1= [];
 gdjs.Boss_32FightCode.GDUpMarkerObjects2= [];
 gdjs.Boss_32FightCode.GDUpMarkerObjects3= [];
@@ -463,6 +463,18 @@ gdjs.Boss_32FightCode.GDWooding_9595building2Objects3= [];
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects4= [];
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects5= [];
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects6= [];
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects1= [];
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects2= [];
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects3= [];
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects4= [];
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects5= [];
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects6= [];
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects1= [];
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects2= [];
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects3= [];
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects4= [];
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects5= [];
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects6= [];
 gdjs.Boss_32FightCode.GDPanelResartObjects1= [];
 gdjs.Boss_32FightCode.GDPanelResartObjects2= [];
 gdjs.Boss_32FightCode.GDPanelResartObjects3= [];
@@ -906,7 +918,6 @@ isConditionTrue_0 = gdjs.evtTools.runtimeScene.sceneJustBegins(runtimeScene);
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("AnswerYes"), gdjs.Boss_32FightCode.GDAnswerYesObjects2);
 gdjs.copyArray(runtimeScene.getObjects("AreYouSure"), gdjs.Boss_32FightCode.GDAreYouSureObjects2);
-gdjs.copyArray(runtimeScene.getObjects("Arrow2"), gdjs.Boss_32FightCode.GDArrow2Objects2);
 gdjs.copyArray(runtimeScene.getObjects("Attemps"), gdjs.Boss_32FightCode.GDAttempsObjects2);
 gdjs.copyArray(runtimeScene.getObjects("Back"), gdjs.Boss_32FightCode.GDBackObjects2);
 gdjs.copyArray(runtimeScene.getObjects("BossFightBoundary"), gdjs.Boss_32FightCode.GDBossFightBoundaryObjects2);
@@ -947,12 +958,14 @@ gdjs.copyArray(runtimeScene.getObjects("SoundON"), gdjs.Boss_32FightCode.GDSound
 gdjs.copyArray(runtimeScene.getObjects("SoundOff"), gdjs.Boss_32FightCode.GDSoundOffObjects2);
 gdjs.copyArray(runtimeScene.getObjects("SpawnStarter"), gdjs.Boss_32FightCode.GDSpawnStarterObjects2);
 gdjs.copyArray(runtimeScene.getObjects("StarSpawnPoint"), gdjs.Boss_32FightCode.GDStarSpawnPointObjects2);
+gdjs.copyArray(runtimeScene.getObjects("StarWayPoint1"), gdjs.Boss_32FightCode.GDStarWayPoint1Objects2);
+gdjs.copyArray(runtimeScene.getObjects("StarWayPoint2"), gdjs.Boss_32FightCode.GDStarWayPoint2Objects2);
+gdjs.copyArray(runtimeScene.getObjects("StarWayPoint3"), gdjs.Boss_32FightCode.GDStarWayPoint3Objects2);
 gdjs.copyArray(runtimeScene.getObjects("Time"), gdjs.Boss_32FightCode.GDTimeObjects2);
 gdjs.copyArray(runtimeScene.getObjects("Transition"), gdjs.Boss_32FightCode.GDTransitionObjects2);
 gdjs.copyArray(runtimeScene.getObjects("UpLeftMarker"), gdjs.Boss_32FightCode.GDUpLeftMarkerObjects2);
 gdjs.copyArray(runtimeScene.getObjects("UpMarker"), gdjs.Boss_32FightCode.GDUpMarkerObjects2);
 gdjs.copyArray(runtimeScene.getObjects("UpRightMarker"), gdjs.Boss_32FightCode.GDUpRightMarkerObjects2);
-gdjs.copyArray(runtimeScene.getObjects("WayPoint"), gdjs.Boss_32FightCode.GDWayPointObjects2);
 {for(var i = 0, len = gdjs.Boss_32FightCode.GDHomeObjects2.length ;i < len;++i) {
     gdjs.Boss_32FightCode.GDHomeObjects2[i].hide();
 }
@@ -1014,8 +1027,8 @@ for(var i = 0, len = gdjs.Boss_32FightCode.GDEnemySpawnCheckPointObjects2.length
 for(var i = 0, len = gdjs.Boss_32FightCode.GDDownMarkerObjects2.length ;i < len;++i) {
     gdjs.Boss_32FightCode.GDDownMarkerObjects2[i].hide();
 }
-for(var i = 0, len = gdjs.Boss_32FightCode.GDWayPointObjects2.length ;i < len;++i) {
-    gdjs.Boss_32FightCode.GDWayPointObjects2[i].hide();
+for(var i = 0, len = gdjs.Boss_32FightCode.GDStarWayPoint1Objects2.length ;i < len;++i) {
+    gdjs.Boss_32FightCode.GDStarWayPoint1Objects2[i].hide();
 }
 for(var i = 0, len = gdjs.Boss_32FightCode.GDUpMarkerObjects2.length ;i < len;++i) {
     gdjs.Boss_32FightCode.GDUpMarkerObjects2[i].hide();
@@ -1062,6 +1075,12 @@ for(var i = 0, len = gdjs.Boss_32FightCode.GDPlayerBoundaryObjects2.length ;i < 
 for(var i = 0, len = gdjs.Boss_32FightCode.GDBossFightBoundaryObjects2.length ;i < len;++i) {
     gdjs.Boss_32FightCode.GDBossFightBoundaryObjects2[i].hide();
 }
+for(var i = 0, len = gdjs.Boss_32FightCode.GDStarWayPoint2Objects2.length ;i < len;++i) {
+    gdjs.Boss_32FightCode.GDStarWayPoint2Objects2[i].hide();
+}
+for(var i = 0, len = gdjs.Boss_32FightCode.GDStarWayPoint3Objects2.length ;i < len;++i) {
+    gdjs.Boss_32FightCode.GDStarWayPoint3Objects2[i].hide();
+}
 }
 {for(var i = 0, len = gdjs.Boss_32FightCode.GDEnemies_9595DefeatedObjects2.length ;i < len;++i) {
     gdjs.Boss_32FightCode.GDEnemies_9595DefeatedObjects2[i].hide();
@@ -1104,10 +1123,6 @@ for(var i = 0, len = gdjs.Boss_32FightCode.GDHome2Objects2.length ;i < len;++i) 
 }
 }
 {gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, "Time");
-}
-{for(var i = 0, len = gdjs.Boss_32FightCode.GDArrow2Objects2.length ;i < len;++i) {
-    gdjs.Boss_32FightCode.GDArrow2Objects2[i].hide();
-}
 }
 {gdjs.evtsExt__CameraShake__SetLayerShakable.func(runtimeScene, true, "", null);
 }
@@ -2326,6 +2341,63 @@ gdjs.Boss_32FightCode.eventsList1(runtimeScene);} //End of subevents
 
 let isConditionTrue_0 = false;
 isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(5).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("Arrow2"), gdjs.Boss_32FightCode.GDArrow2Objects2);
+gdjs.copyArray(runtimeScene.getObjects("StarWayPoint1"), gdjs.Boss_32FightCode.GDStarWayPoint1Objects2);
+{for(var i = 0, len = gdjs.Boss_32FightCode.GDArrow2Objects2.length ;i < len;++i) {
+    gdjs.Boss_32FightCode.GDArrow2Objects2[i].setAngle(gdjs.evtTools.common.angleBetweenPositions((gdjs.Boss_32FightCode.GDArrow2Objects2[i].getPointX("")), (gdjs.Boss_32FightCode.GDArrow2Objects2[i].getPointY("")), (( gdjs.Boss_32FightCode.GDStarWayPoint1Objects2.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDStarWayPoint1Objects2[0].getCenterXInScene()) - gdjs.evtTools.camera.getCameraX(runtimeScene, "", 0) + gdjs.evtTools.camera.getCameraWidth(runtimeScene, "", 0) / 2, (( gdjs.Boss_32FightCode.GDStarWayPoint1Objects2.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDStarWayPoint1Objects2[0].getCenterYInScene()) - gdjs.evtTools.camera.getCameraY(runtimeScene, "", 0) + gdjs.evtTools.camera.getCameraHeight(runtimeScene, "", 0) / 2));
+}
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(5).getAsNumber() == 1);
+}
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("Arrow2"), gdjs.Boss_32FightCode.GDArrow2Objects2);
+gdjs.copyArray(runtimeScene.getObjects("StarWayPoint2"), gdjs.Boss_32FightCode.GDStarWayPoint2Objects2);
+{for(var i = 0, len = gdjs.Boss_32FightCode.GDArrow2Objects2.length ;i < len;++i) {
+    gdjs.Boss_32FightCode.GDArrow2Objects2[i].setAngle(gdjs.evtTools.common.angleBetweenPositions((gdjs.Boss_32FightCode.GDArrow2Objects2[i].getPointX("")), (gdjs.Boss_32FightCode.GDArrow2Objects2[i].getPointY("")), (( gdjs.Boss_32FightCode.GDStarWayPoint2Objects2.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDStarWayPoint2Objects2[0].getCenterXInScene()) - gdjs.evtTools.camera.getCameraX(runtimeScene, "", 0) + gdjs.evtTools.camera.getCameraWidth(runtimeScene, "", 0) / 2, (( gdjs.Boss_32FightCode.GDStarWayPoint2Objects2.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDStarWayPoint2Objects2[0].getCenterYInScene()) - gdjs.evtTools.camera.getCameraY(runtimeScene, "", 0) + gdjs.evtTools.camera.getCameraHeight(runtimeScene, "", 0) / 2));
+}
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(5).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("Arrow2"), gdjs.Boss_32FightCode.GDArrow2Objects2);
+gdjs.copyArray(runtimeScene.getObjects("StarWayPoint3"), gdjs.Boss_32FightCode.GDStarWayPoint3Objects2);
+{for(var i = 0, len = gdjs.Boss_32FightCode.GDArrow2Objects2.length ;i < len;++i) {
+    gdjs.Boss_32FightCode.GDArrow2Objects2[i].setAngle(gdjs.evtTools.common.angleBetweenPositions((gdjs.Boss_32FightCode.GDArrow2Objects2[i].getPointX("")), (gdjs.Boss_32FightCode.GDArrow2Objects2[i].getPointY("")), (( gdjs.Boss_32FightCode.GDStarWayPoint3Objects2.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDStarWayPoint3Objects2[0].getCenterXInScene()) - gdjs.evtTools.camera.getCameraX(runtimeScene, "", 0) + gdjs.evtTools.camera.getCameraWidth(runtimeScene, "", 0) / 2, (( gdjs.Boss_32FightCode.GDStarWayPoint3Objects2.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDStarWayPoint3Objects2[0].getCenterYInScene()) - gdjs.evtTools.camera.getCameraY(runtimeScene, "", 0) + gdjs.evtTools.camera.getCameraHeight(runtimeScene, "", 0) / 2));
+}
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(5).getAsNumber() == 3);
 }
 if (isConditionTrue_0) {
@@ -3110,10 +3182,10 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(1), 
 
 
 };gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDShellObjects2Objects = Hashtable.newFrom({"Shell": gdjs.Boss_32FightCode.GDShellObjects2});
-gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2Objects = Hashtable.newFrom({"Tree1": gdjs.Boss_32FightCode.GDTree1Objects2, "Tree2": gdjs.Boss_32FightCode.GDTree2Objects2, "Tree1_colour2": gdjs.Boss_32FightCode.GDTree1_9595colour2Objects2, "Rock1": gdjs.Boss_32FightCode.GDRock1Objects2, "Rock2": gdjs.Boss_32FightCode.GDRock2Objects2, "Tree2_colour2": gdjs.Boss_32FightCode.GDTree2_9595colour2Objects2, "Destroyed_buldings": gdjs.Boss_32FightCode.GDDestroyed_9595buldingsObjects2, "Generator": gdjs.Boss_32FightCode.GDGeneratorObjects2, "Wooding_building": gdjs.Boss_32FightCode.GDWooding_9595buildingObjects2, "Watchtower": gdjs.Boss_32FightCode.GDWatchtowerObjects2, "Building_Hilicoperpad": gdjs.Boss_32FightCode.GDBuilding_9595HilicoperpadObjects2, "Tent": gdjs.Boss_32FightCode.GDTentObjects2, "Forifications1_circle": gdjs.Boss_32FightCode.GDForifications1_9595circleObjects2, "Building1": gdjs.Boss_32FightCode.GDBuilding1Objects2, "Building2": gdjs.Boss_32FightCode.GDBuilding2Objects2, "Building5": gdjs.Boss_32FightCode.GDBuilding5Objects2, "MedCenter": gdjs.Boss_32FightCode.GDMedCenterObjects2, "CommandCenter": gdjs.Boss_32FightCode.GDCommandCenterObjects2, "Tent2": gdjs.Boss_32FightCode.GDTent2Objects2, "Tent3": gdjs.Boss_32FightCode.GDTent3Objects2});
+gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595building2Objects2Objects = Hashtable.newFrom({"Tree1": gdjs.Boss_32FightCode.GDTree1Objects2, "Tree2": gdjs.Boss_32FightCode.GDTree2Objects2, "Tree1_colour2": gdjs.Boss_32FightCode.GDTree1_9595colour2Objects2, "Rock1": gdjs.Boss_32FightCode.GDRock1Objects2, "Rock2": gdjs.Boss_32FightCode.GDRock2Objects2, "Tree2_colour2": gdjs.Boss_32FightCode.GDTree2_9595colour2Objects2, "Destroyed_buldings": gdjs.Boss_32FightCode.GDDestroyed_9595buldingsObjects2, "Generator": gdjs.Boss_32FightCode.GDGeneratorObjects2, "Wooding_building": gdjs.Boss_32FightCode.GDWooding_9595buildingObjects2, "Watchtower": gdjs.Boss_32FightCode.GDWatchtowerObjects2, "Building_Hilicoperpad": gdjs.Boss_32FightCode.GDBuilding_9595HilicoperpadObjects2, "Tent": gdjs.Boss_32FightCode.GDTentObjects2, "Forifications1_circle": gdjs.Boss_32FightCode.GDForifications1_9595circleObjects2, "Building1": gdjs.Boss_32FightCode.GDBuilding1Objects2, "Building2": gdjs.Boss_32FightCode.GDBuilding2Objects2, "Building5": gdjs.Boss_32FightCode.GDBuilding5Objects2, "MedCenter": gdjs.Boss_32FightCode.GDMedCenterObjects2, "CommandCenter": gdjs.Boss_32FightCode.GDCommandCenterObjects2, "Tent2": gdjs.Boss_32FightCode.GDTent2Objects2, "Tent3": gdjs.Boss_32FightCode.GDTent3Objects2, "Wooding_building2": gdjs.Boss_32FightCode.GDWooding_9595building2Objects2});
 gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDExplosionObjects2Objects = Hashtable.newFrom({"Explosion": gdjs.Boss_32FightCode.GDExplosionObjects2});
 gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDBulletObjects2Objects = Hashtable.newFrom({"Bullet": gdjs.Boss_32FightCode.GDBulletObjects2});
-gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2Objects = Hashtable.newFrom({"Tree1": gdjs.Boss_32FightCode.GDTree1Objects2, "Tree2": gdjs.Boss_32FightCode.GDTree2Objects2, "Tree1_colour2": gdjs.Boss_32FightCode.GDTree1_9595colour2Objects2, "Rock1": gdjs.Boss_32FightCode.GDRock1Objects2, "Rock2": gdjs.Boss_32FightCode.GDRock2Objects2, "Tree2_colour2": gdjs.Boss_32FightCode.GDTree2_9595colour2Objects2, "Destroyed_buldings": gdjs.Boss_32FightCode.GDDestroyed_9595buldingsObjects2, "Generator": gdjs.Boss_32FightCode.GDGeneratorObjects2, "Wooding_building": gdjs.Boss_32FightCode.GDWooding_9595buildingObjects2, "Watchtower": gdjs.Boss_32FightCode.GDWatchtowerObjects2, "Building_Hilicoperpad": gdjs.Boss_32FightCode.GDBuilding_9595HilicoperpadObjects2, "Tent": gdjs.Boss_32FightCode.GDTentObjects2, "Forifications1_circle": gdjs.Boss_32FightCode.GDForifications1_9595circleObjects2, "Building1": gdjs.Boss_32FightCode.GDBuilding1Objects2, "Building2": gdjs.Boss_32FightCode.GDBuilding2Objects2, "Building5": gdjs.Boss_32FightCode.GDBuilding5Objects2, "MedCenter": gdjs.Boss_32FightCode.GDMedCenterObjects2, "CommandCenter": gdjs.Boss_32FightCode.GDCommandCenterObjects2, "Tent2": gdjs.Boss_32FightCode.GDTent2Objects2, "Tent3": gdjs.Boss_32FightCode.GDTent3Objects2});
+gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595building2Objects2Objects = Hashtable.newFrom({"Tree1": gdjs.Boss_32FightCode.GDTree1Objects2, "Tree2": gdjs.Boss_32FightCode.GDTree2Objects2, "Tree1_colour2": gdjs.Boss_32FightCode.GDTree1_9595colour2Objects2, "Rock1": gdjs.Boss_32FightCode.GDRock1Objects2, "Rock2": gdjs.Boss_32FightCode.GDRock2Objects2, "Tree2_colour2": gdjs.Boss_32FightCode.GDTree2_9595colour2Objects2, "Destroyed_buldings": gdjs.Boss_32FightCode.GDDestroyed_9595buldingsObjects2, "Generator": gdjs.Boss_32FightCode.GDGeneratorObjects2, "Wooding_building": gdjs.Boss_32FightCode.GDWooding_9595buildingObjects2, "Watchtower": gdjs.Boss_32FightCode.GDWatchtowerObjects2, "Building_Hilicoperpad": gdjs.Boss_32FightCode.GDBuilding_9595HilicoperpadObjects2, "Tent": gdjs.Boss_32FightCode.GDTentObjects2, "Forifications1_circle": gdjs.Boss_32FightCode.GDForifications1_9595circleObjects2, "Building1": gdjs.Boss_32FightCode.GDBuilding1Objects2, "Building2": gdjs.Boss_32FightCode.GDBuilding2Objects2, "Building5": gdjs.Boss_32FightCode.GDBuilding5Objects2, "MedCenter": gdjs.Boss_32FightCode.GDMedCenterObjects2, "CommandCenter": gdjs.Boss_32FightCode.GDCommandCenterObjects2, "Tent2": gdjs.Boss_32FightCode.GDTent2Objects2, "Tent3": gdjs.Boss_32FightCode.GDTent3Objects2, "Wooding_building2": gdjs.Boss_32FightCode.GDWooding_9595building2Objects2});
 gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDEnemyHealthBarObjects3Objects = Hashtable.newFrom({"EnemyHealthBar": gdjs.Boss_32FightCode.GDEnemyHealthBarObjects3});
 gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDPlayer_95959595Tank_95959595bodyObjects4Objects = Hashtable.newFrom({"Player_Tank_body": gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects4});
 gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDEnemy_95959595tank_95959595bodyObjects4Objects = Hashtable.newFrom({"Enemy_tank_body": gdjs.Boss_32FightCode.GDEnemy_9595tank_9595bodyObjects4});
@@ -3466,10 +3538,11 @@ gdjs.copyArray(runtimeScene.getObjects("Tree2"), gdjs.Boss_32FightCode.GDTree2Ob
 gdjs.copyArray(runtimeScene.getObjects("Tree2_colour2"), gdjs.Boss_32FightCode.GDTree2_9595colour2Objects2);
 gdjs.copyArray(runtimeScene.getObjects("Watchtower"), gdjs.Boss_32FightCode.GDWatchtowerObjects2);
 gdjs.copyArray(runtimeScene.getObjects("Wooding_building"), gdjs.Boss_32FightCode.GDWooding_9595buildingObjects2);
+gdjs.copyArray(runtimeScene.getObjects("Wooding_building2"), gdjs.Boss_32FightCode.GDWooding_9595building2Objects2);
 
 let isConditionTrue_0 = false;
 isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.object.hitBoxesCollisionTest(gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDShellObjects2Objects, gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2Objects, false, runtimeScene, false);
+isConditionTrue_0 = gdjs.evtTools.object.hitBoxesCollisionTest(gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDShellObjects2Objects, gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595building2Objects2Objects, false, runtimeScene, false);
 if (isConditionTrue_0) {
 /* Reuse gdjs.Boss_32FightCode.GDShellObjects2 */
 gdjs.Boss_32FightCode.GDExplosionObjects2.length = 0;
@@ -3510,10 +3583,11 @@ gdjs.copyArray(runtimeScene.getObjects("Tree2"), gdjs.Boss_32FightCode.GDTree2Ob
 gdjs.copyArray(runtimeScene.getObjects("Tree2_colour2"), gdjs.Boss_32FightCode.GDTree2_9595colour2Objects2);
 gdjs.copyArray(runtimeScene.getObjects("Watchtower"), gdjs.Boss_32FightCode.GDWatchtowerObjects2);
 gdjs.copyArray(runtimeScene.getObjects("Wooding_building"), gdjs.Boss_32FightCode.GDWooding_9595buildingObjects2);
+gdjs.copyArray(runtimeScene.getObjects("Wooding_building2"), gdjs.Boss_32FightCode.GDWooding_9595building2Objects2);
 
 let isConditionTrue_0 = false;
 isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.object.hitBoxesCollisionTest(gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDBulletObjects2Objects, gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2Objects, false, runtimeScene, false);
+isConditionTrue_0 = gdjs.evtTools.object.hitBoxesCollisionTest(gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDBulletObjects2Objects, gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects2ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595building2Objects2Objects, false, runtimeScene, false);
 if (isConditionTrue_0) {
 /* Reuse gdjs.Boss_32FightCode.GDBulletObjects2 */
 {for(var i = 0, len = gdjs.Boss_32FightCode.GDBulletObjects2.length ;i < len;++i) {
@@ -3873,7 +3947,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects3Objects = Hashtable.newFrom({"Tree1": gdjs.Boss_32FightCode.GDTree1Objects3, "Tree2": gdjs.Boss_32FightCode.GDTree2Objects3, "Tree1_colour2": gdjs.Boss_32FightCode.GDTree1_9595colour2Objects3, "Rock1": gdjs.Boss_32FightCode.GDRock1Objects3, "Rock2": gdjs.Boss_32FightCode.GDRock2Objects3, "Tree2_colour2": gdjs.Boss_32FightCode.GDTree2_9595colour2Objects3, "Destroyed_buldings": gdjs.Boss_32FightCode.GDDestroyed_9595buldingsObjects3, "Generator": gdjs.Boss_32FightCode.GDGeneratorObjects3, "Wooding_building": gdjs.Boss_32FightCode.GDWooding_9595buildingObjects3, "Watchtower": gdjs.Boss_32FightCode.GDWatchtowerObjects3, "Building_Hilicoperpad": gdjs.Boss_32FightCode.GDBuilding_9595HilicoperpadObjects3, "Tent": gdjs.Boss_32FightCode.GDTentObjects3, "Forifications1_circle": gdjs.Boss_32FightCode.GDForifications1_9595circleObjects3, "Building1": gdjs.Boss_32FightCode.GDBuilding1Objects3, "Building2": gdjs.Boss_32FightCode.GDBuilding2Objects3, "Building5": gdjs.Boss_32FightCode.GDBuilding5Objects3, "MedCenter": gdjs.Boss_32FightCode.GDMedCenterObjects3, "CommandCenter": gdjs.Boss_32FightCode.GDCommandCenterObjects3, "Tent2": gdjs.Boss_32FightCode.GDTent2Objects3, "Tent3": gdjs.Boss_32FightCode.GDTent3Objects3});
+};gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595building2Objects3Objects = Hashtable.newFrom({"Tree1": gdjs.Boss_32FightCode.GDTree1Objects3, "Tree2": gdjs.Boss_32FightCode.GDTree2Objects3, "Tree1_colour2": gdjs.Boss_32FightCode.GDTree1_9595colour2Objects3, "Rock1": gdjs.Boss_32FightCode.GDRock1Objects3, "Rock2": gdjs.Boss_32FightCode.GDRock2Objects3, "Tree2_colour2": gdjs.Boss_32FightCode.GDTree2_9595colour2Objects3, "Destroyed_buldings": gdjs.Boss_32FightCode.GDDestroyed_9595buldingsObjects3, "Generator": gdjs.Boss_32FightCode.GDGeneratorObjects3, "Wooding_building": gdjs.Boss_32FightCode.GDWooding_9595buildingObjects3, "Watchtower": gdjs.Boss_32FightCode.GDWatchtowerObjects3, "Building_Hilicoperpad": gdjs.Boss_32FightCode.GDBuilding_9595HilicoperpadObjects3, "Tent": gdjs.Boss_32FightCode.GDTentObjects3, "Forifications1_circle": gdjs.Boss_32FightCode.GDForifications1_9595circleObjects3, "Building1": gdjs.Boss_32FightCode.GDBuilding1Objects3, "Building2": gdjs.Boss_32FightCode.GDBuilding2Objects3, "Building5": gdjs.Boss_32FightCode.GDBuilding5Objects3, "MedCenter": gdjs.Boss_32FightCode.GDMedCenterObjects3, "CommandCenter": gdjs.Boss_32FightCode.GDCommandCenterObjects3, "Tent2": gdjs.Boss_32FightCode.GDTent2Objects3, "Tent3": gdjs.Boss_32FightCode.GDTent3Objects3, "Wooding_building2": gdjs.Boss_32FightCode.GDWooding_9595building2Objects3});
 gdjs.Boss_32FightCode.asyncCallback29953764 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Boss_32FightCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("Player_Tank_body"), gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects4);
@@ -3972,6 +4046,7 @@ gdjs.copyArray(runtimeScene.getObjects("Tree2"), gdjs.Boss_32FightCode.GDTree2Ob
 gdjs.copyArray(runtimeScene.getObjects("Tree2_colour2"), gdjs.Boss_32FightCode.GDTree2_9595colour2Objects3);
 gdjs.copyArray(runtimeScene.getObjects("Watchtower"), gdjs.Boss_32FightCode.GDWatchtowerObjects3);
 gdjs.copyArray(runtimeScene.getObjects("Wooding_building"), gdjs.Boss_32FightCode.GDWooding_9595buildingObjects3);
+gdjs.copyArray(runtimeScene.getObjects("Wooding_building2"), gdjs.Boss_32FightCode.GDWooding_9595building2Objects3);
 {for(var i = 0, len = gdjs.Boss_32FightCode.GDPlayer_9595tank_9595turrentObjects3.length ;i < len;++i) {
     gdjs.Boss_32FightCode.GDPlayer_9595tank_9595turrentObjects3[i].setY((( gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects3.length === 0 ) ? 0 :gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects3[0].getPointY("")));
 }
@@ -3981,7 +4056,7 @@ gdjs.copyArray(runtimeScene.getObjects("Wooding_building"), gdjs.Boss_32FightCod
 }
 }
 {for(var i = 0, len = gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects3.length ;i < len;++i) {
-    gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects3[i].separateFromObjectsList(gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects3Objects, false);
+    gdjs.Boss_32FightCode.GDPlayer_9595Tank_9595bodyObjects3[i].separateFromObjectsList(gdjs.Boss_32FightCode.mapOfGDgdjs_9546Boss_959532FightCode_9546GDTree1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree1_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDRock2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTree2_95959595colour2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDDestroyed_95959595buldingsObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDGeneratorObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595buildingObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWatchtowerObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding_95959595HilicoperpadObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTentObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDForifications1_95959595circleObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding1Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDBuilding5Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDMedCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDCommandCenterObjects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent2Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDTent3Objects3ObjectsGDgdjs_9546Boss_959532FightCode_9546GDWooding_95959595building2Objects3Objects, false);
 }
 }
 {for(var i = 0, len = gdjs.Boss_32FightCode.GDShellObjects3.length ;i < len;++i) {
@@ -5121,6 +5196,11 @@ isConditionTrue_0 = gdjs.evtTools.object.hitBoxesCollisionTest(gdjs.Boss_32Fight
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
 {isConditionTrue_0 = runtimeScene.getScene().getVariables().getFromIndex(11).getAsBoolean();
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(5).getAsNumber() == 5);
+}
 }
 }
 if (isConditionTrue_0) {
@@ -8113,12 +8193,12 @@ gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects3.length = 0;
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects4.length = 0;
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects5.length = 0;
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects6.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects1.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects2.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects3.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects4.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects5.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects6.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects1.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects2.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects3.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects4.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects5.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects6.length = 0;
 gdjs.Boss_32FightCode.GDUpMarkerObjects1.length = 0;
 gdjs.Boss_32FightCode.GDUpMarkerObjects2.length = 0;
 gdjs.Boss_32FightCode.GDUpMarkerObjects3.length = 0;
@@ -8383,6 +8463,18 @@ gdjs.Boss_32FightCode.GDWooding_9595building2Objects3.length = 0;
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects4.length = 0;
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects5.length = 0;
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects6.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects1.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects2.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects3.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects4.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects5.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects6.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects1.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects2.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects3.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects4.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects5.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects6.length = 0;
 gdjs.Boss_32FightCode.GDPanelResartObjects1.length = 0;
 gdjs.Boss_32FightCode.GDPanelResartObjects2.length = 0;
 gdjs.Boss_32FightCode.GDPanelResartObjects3.length = 0;
@@ -8859,12 +8951,12 @@ gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects3.length = 0;
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects4.length = 0;
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects5.length = 0;
 gdjs.Boss_32FightCode.GDEnemy_9595spawnerObjects6.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects1.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects2.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects3.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects4.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects5.length = 0;
-gdjs.Boss_32FightCode.GDWayPointObjects6.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects1.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects2.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects3.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects4.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects5.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint1Objects6.length = 0;
 gdjs.Boss_32FightCode.GDUpMarkerObjects1.length = 0;
 gdjs.Boss_32FightCode.GDUpMarkerObjects2.length = 0;
 gdjs.Boss_32FightCode.GDUpMarkerObjects3.length = 0;
@@ -9129,6 +9221,18 @@ gdjs.Boss_32FightCode.GDWooding_9595building2Objects3.length = 0;
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects4.length = 0;
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects5.length = 0;
 gdjs.Boss_32FightCode.GDWooding_9595building2Objects6.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects1.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects2.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects3.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects4.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects5.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint2Objects6.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects1.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects2.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects3.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects4.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects5.length = 0;
+gdjs.Boss_32FightCode.GDStarWayPoint3Objects6.length = 0;
 gdjs.Boss_32FightCode.GDPanelResartObjects1.length = 0;
 gdjs.Boss_32FightCode.GDPanelResartObjects2.length = 0;
 gdjs.Boss_32FightCode.GDPanelResartObjects3.length = 0;
