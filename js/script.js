@@ -4,9 +4,24 @@
 const factBtn = document.querySelector("#fact-btn");
 const funFact = document.querySelector("#fun-fact");
 
+if (document.body.classList.contains("war-tanks-page") && !document.querySelector("h1")) {
+  const heading = document.createElement("h1");
+  heading.className = "visually-hidden";
+  heading.textContent = document.title;
+
+  const header = document.querySelector("header");
+  const nav = header?.querySelector("nav");
+  if (header) {
+    header.insertBefore(heading, nav?.nextSibling ?? header.firstChild);
+  }
+}
+
 if (factBtn && funFact) {
+  factBtn.setAttribute("aria-controls", funFact.id);
+  factBtn.setAttribute("aria-expanded", String(!funFact.hidden));
   factBtn.addEventListener("click", () => {
-    funFact.hidden = false;
+    funFact.hidden = !funFact.hidden;
+    factBtn.setAttribute("aria-expanded", String(!funFact.hidden));
   });
 }
 
@@ -14,20 +29,46 @@ const movieBtn = document.querySelector("#movie-btn");
 const favShow = document.querySelector("#fav-show");
 
 if (movieBtn && favShow) {
+  movieBtn.setAttribute("aria-controls", favShow.id);
+  movieBtn.setAttribute("aria-expanded", String(!favShow.hidden));
   movieBtn.addEventListener("click", () => {
-    favShow.hidden = false;
+    favShow.hidden = !favShow.hidden;
+    movieBtn.setAttribute("aria-expanded", String(!favShow.hidden));
   });
 }
 
 const skillPills = document.querySelectorAll(".skill-pill");
 
-skillPills.forEach((pill) => {
-  pill.addEventListener("click", () => {
-    const detail = pill.querySelector(".skill-detail");
-    if (detail) {
-      detail.hidden = false;
-    }
-  });
+skillPills.forEach((pill, index) => {
+  const detail = pill.querySelector(".skill-detail");
+  if (!detail) {
+    return;
+  }
+
+  const skillName = Array.from(pill.childNodes)
+    .filter((node) => node.nodeType === Node.TEXT_NODE)
+    .map((node) => node.textContent)
+    .join("")
+    .trim();
+
+  if (!detail.id) {
+    detail.id = `skill-detail-${index + 1}`;
+  }
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "skill-pill-toggle";
+  button.textContent = skillName;
+  button.setAttribute("aria-controls", detail.id);
+  button.setAttribute("aria-expanded", String(!detail.hidden));
+  pill.replaceChildren(button, detail);
+
+  const toggleDetail = () => {
+    detail.hidden = !detail.hidden;
+    button.setAttribute("aria-expanded", String(!detail.hidden));
+  };
+
+  button.addEventListener("click", toggleDetail);
 });
 
 
@@ -39,6 +80,7 @@ if (toggle) {
 
   document.documentElement.classList.toggle("dark", isDark);
   toggle.checked = isDark;
+  toggle.setAttribute("aria-label", "Dark mode");
 
   toggle.addEventListener("change", () => {
     const useDarkTheme = toggle.checked;
@@ -49,8 +91,12 @@ if (toggle) {
 
 // DARK MODE CURSOR LIGHT RAY
 
+const canAnimateRibbon =
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const ribbonCanvas = document.createElement("canvas");
 ribbonCanvas.id = "cursor-ribbon";
+ribbonCanvas.setAttribute("aria-hidden", "true");
 document.body.appendChild(ribbonCanvas);
 
 const ribbonCtx = ribbonCanvas.getContext("2d");
@@ -58,16 +104,31 @@ const ribbonCtx = ribbonCanvas.getContext("2d");
 let ribbonPoints = [];
 let isMoving = false;
 let stopTimer;
+let ribbonFrame = null;
 
 function resizeRibbon() {
+    if (!canAnimateRibbon || !ribbonCtx) {
+      return;
+    }
+
     ribbonCanvas.width = window.innerWidth;
     ribbonCanvas.height = window.innerHeight;
 }
 
 resizeRibbon();
-window.addEventListener("resize", resizeRibbon);
+if (canAnimateRibbon) {
+    window.addEventListener("resize", resizeRibbon);
+}
 
 document.addEventListener("mousemove", (event) => {
+    if (
+      !canAnimateRibbon ||
+      !ribbonCtx ||
+      !document.documentElement.classList.contains("dark")
+    ) {
+      return;
+    }
+
   isMoving = true;
   clearTimeout(stopTimer);
 
@@ -84,9 +145,23 @@ document.addEventListener("mousemove", (event) => {
   if (ribbonPoints.length > 20) {
       ribbonPoints.shift();
   }
+
+  if (ribbonFrame === null) {
+    ribbonFrame = requestAnimationFrame(drawRibbon);
+  }
 });
 
 function drawRibbon() {
+    ribbonFrame = null;
+
+    if (
+        !canAnimateRibbon ||
+        !ribbonCtx ||
+        !document.documentElement.classList.contains("dark")
+    ) {
+        ribbonPoints = [];
+        return;
+    }
 
     ribbonCtx.clearRect(
         0,
@@ -95,10 +170,7 @@ function drawRibbon() {
         ribbonCanvas.height
     );
 
-    if (
-        document.documentElement.classList.contains("dark") &&
-        ribbonPoints.length > 1
-    ) {
+    if (ribbonPoints.length > 1) {
 
         const fadeAmount = isMoving ? 0.03 : 0.12;
 
@@ -176,10 +248,21 @@ function drawRibbon() {
         }
     }
 
-    requestAnimationFrame(drawRibbon);
+    if (ribbonPoints.length > 0) {
+      ribbonFrame = requestAnimationFrame(drawRibbon);
+    }
 }
 
-drawRibbon();
+if (canAnimateRibbon && ribbonCtx) {
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (event) => {
+    if (event.matches && ribbonFrame !== null) {
+      cancelAnimationFrame(ribbonFrame);
+      ribbonFrame = null;
+      ribbonPoints = [];
+      ribbonCtx.clearRect(0, 0, ribbonCanvas.width, ribbonCanvas.height);
+    }
+  });
+}
 
 // SECRET COLOUR THEMES
 
@@ -261,19 +344,31 @@ const menuToggle = document.querySelector("#menu-toggle");
 const navLinks = document.querySelector("#nav-links");
 
 if (menuToggle && navLinks) {
+    menuToggle.setAttribute("aria-controls", "nav-links");
+    menuToggle.setAttribute("aria-expanded", "false");
 
-    menuToggle.addEventListener("click", function () {
+    const setMenuOpen = (isOpen) => {
+      navLinks.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    };
 
-        navLinks.classList.toggle("open");
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(!navLinks.classList.contains("open"));
+    });
 
-        if (navLinks.classList.contains("open")) {
-            menuToggle.textContent = "✕";
-            menuToggle.setAttribute("aria-label", "Close menu");
-        } else {
-            menuToggle.textContent = "☰";
-            menuToggle.setAttribute("aria-label", "Open menu");
-        }
+    navLinks.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        setMenuOpen(false);
+      }
+    });
 
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
     });
 
 }
@@ -284,12 +379,21 @@ const secretHelpBtn = document.querySelector("#secret-help-btn");
 const secretHelp = document.querySelector("#secret-help");
 
 if (secretHelpBtn && secretHelp) {
+  secretHelpBtn.setAttribute("aria-controls", "secret-help");
+  secretHelpBtn.setAttribute(
+    "aria-label",
+    secretHelp.hidden ? "Show theme hints" : "Hide theme hints"
+  );
   secretHelpBtn.addEventListener("click", () => {
     const isOpen = !secretHelp.hidden;
 
     secretHelp.hidden = isOpen;
     secretHelpBtn.textContent = isOpen ? "↓" : "↑";
     secretHelpBtn.setAttribute("aria-expanded", String(!isOpen));
+    secretHelpBtn.setAttribute(
+      "aria-label",
+      isOpen ? "Show theme hints" : "Hide theme hints"
+    );
   });
 }
 
@@ -303,3 +407,11 @@ if (gameNewTabBtn && gameFrame) {
         window.open(gameUrl.href, "_blank", "noopener,noreferrer");
     });
 }
+
+const pageImages = document.querySelectorAll("img");
+pageImages.forEach((image, index) => {
+  image.decoding = "async";
+  if (index > 0 && !image.classList.contains("war-tanks-logo")) {
+    image.loading = "lazy";
+  }
+});

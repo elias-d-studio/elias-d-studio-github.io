@@ -8,6 +8,12 @@
   --image-border: #080404;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html.dark {
   --bg: #0d0055;
   --text: #f4f4f4;
@@ -23,7 +29,27 @@ body {
   background-color: var(--bg);
   color: var(--text);
   margin: 0;
-  transition: background-color 0.5s ease, color 0.5s ease;
+  line-height: 1.5;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+label[for="dark-mode-toggle"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid #171717;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #ffffff;
 }
 
 body.war-tanks-page {
@@ -65,16 +91,18 @@ body.war-tanks-page .trailer-embed {
   box-sizing: border-box;
   border: 3px solid var(--war-border);
   margin: 20px auto;
+  background-color: #000000;
 }
 
 header {
-  padding: 60px 30px 20px;
+  padding: 72px 30px 20px;
 }
 
 nav {
   display: flex;
+  align-items: center;
   gap: 20px;
-  padding: 10px;
+  padding: 8px 10px;
   background-color: var(--nav-bg);
   position: fixed;
   top: 0;
@@ -85,10 +113,13 @@ nav {
 }
 
 nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   color: var(--nav-text);
   font-weight: bold;
-  padding: 5px 8px;
+  padding: 8px 10px;
   border-radius: 6px;
 }
 
@@ -99,11 +130,16 @@ nav a:hover {
 
 h1 {
   color: var(--text);
-  font-size: 36px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 img {
+  display: block;
+  height: auto;
   max-width: 300px;
+  margin-inline: auto;
   border-radius: 5%;
   border: 3px solid var(--image-border);
 }
@@ -112,7 +148,6 @@ img {
   display: block;
   width: min(80vw, 700px);
   max-width: 100%;
-  height: auto;
   box-sizing: border-box;
   margin: 0 auto;
   border: none;
@@ -120,20 +155,19 @@ img {
 
 p {
   padding: 8px;
-  line-height: 1.4;
 }
 
 main {
-  max-width: 700px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 20px clamp(15px, 3vw, 24px);
 }
 
 section {
   background-color: rgba(255, 255, 255, 0.45);
   border-radius: 20px;
-  padding: 20px;
-  margin: 25px 0;
+  padding: clamp(16px, 3vw, 24px);
+  margin: 24px 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -143,7 +177,15 @@ html.dark section {
 }
 
 #dark-mode-toggle {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 label[for="dark-mode-toggle"] {
@@ -151,8 +193,11 @@ label[for="dark-mode-toggle"] {
   top: 65px;
   right: 20px;
   z-index: 1001;
-  width: 58px;
-  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  min-height: 44px;
   background: #222;
   border-radius: 30px;
   cursor: pointer;
@@ -160,13 +205,21 @@ label[for="dark-mode-toggle"] {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
+#dark-mode-toggle:focus-visible + label {
+  outline: 3px solid #171717;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px #ffffff,
+    0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
 label[for="dark-mode-toggle"]::before {
   content: "☀️";
   position: absolute;
-  left: 4px;
-  top: 3px;
-  width: 24px;
-  height: 24px;
+  left: 5px;
+  top: 8px;
+  width: 28px;
+  height: 28px;
   background: white;
   border-radius: 50%;
   display: flex;
@@ -182,12 +235,14 @@ label[for="dark-mode-toggle"]::before {
 
 #dark-mode-toggle:checked + label::before {
   content: "🌙";
-  transform: translateX(28px);
+  transform: translateX(26px);
 }
 
 html.dark,
 html.dark body {
-  cursor: url("../glow-cursor-colorful.png") 4 4, auto;
+  cursor:
+    url("../images/glow-cursor-colorful.png") 4 4,
+    auto;
 }
 
 html:not(.dark),
@@ -203,6 +258,10 @@ html:not(.dark) body {
   height: 100vh;
   pointer-events: none;
   z-index: 9999;
+}
+
+#cursor-ribbon {
+  pointer-events: none;
 }
 
 html:not(.dark) #cursor-ribbon {
@@ -227,7 +286,6 @@ html.galaxy-theme section {
 html.galaxy-theme #cursor-ribbon {
   filter: hue-rotate(30deg);
 }
-
 
 html.inferno-theme {
   --bg: #220808;
@@ -255,33 +313,46 @@ html.inferno-theme #cursor-ribbon {
 
 #nav-links {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-
+@media (max-width: 700px) {
   nav {
-    align-items: flex-start;
-    min-height: 50px;
+    position: sticky;
+    top: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    width: calc(100% + 30px);
+    margin: 0 -15px;
+    padding: 4px 88px 4px 10px;
+    min-height: 52px;
   }
 
   #menu-toggle {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-width: 44px;
+    min-height: 44px;
     background: none;
     border: none;
     color: var(--nav-text);
-    font-size: 28px;
+    font-size: 26px;
     cursor: pointer;
-    padding: 0 5px;
+    padding: 0;
   }
 
   #nav-links {
     display: none;
     flex-direction: column;
-    gap: 5px;
+    align-items: stretch;
+    gap: 2px;
     width: 100%;
-    margin-top: 45px;
+    margin-top: 4px;
   }
 
   #nav-links.open {
@@ -290,43 +361,71 @@ html.inferno-theme #cursor-ribbon {
 
   #nav-links a {
     width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
+    padding: 10px 12px;
   }
 
   header {
-    padding: 85px 15px 15px;
-  }
-
-  h1 {
-    font-size: 30px;
+    padding: 0 15px 12px;
   }
 
   main {
-    width: auto;
-    padding: 15px;
+    width: 100%;
   }
 
   section {
-    padding: 15px;
-    margin: 18px 0;
     border-radius: 16px;
   }
 
   img {
     max-width: 100%;
-    height: auto;
-    box-sizing: border-box;
   }
 
   p {
     padding: 5px;
-    line-height: 1.5;
   }
 
   label[for="dark-mode-toggle"] {
-    top: 10px;
-    right: 15px;
+    top: 4px;
+    right: 12px;
+  }
+}
+
+@media (min-width: 701px) {
+  body.war-tanks-page main {
+    max-width: 1120px;
+  }
+}
+
+@media (max-width: 360px) {
+  nav {
+    padding-right: 82px;
+  }
+
+  label[for="dark-mode-toggle"] {
+    right: 8px;
+    width: 60px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html.dark,
+  html.dark body {
+    cursor: auto;
+  }
+
+  #cursor-ribbon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -338,11 +437,25 @@ html.inferno-theme #cursor-ribbon {
   margin-top: 40px;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .secret-hint p {
   font-size: 14px;
 }
 
 #secret-help-btn {
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: none;
   color: var(--text);
@@ -362,6 +475,45 @@ html.inferno-theme #cursor-ribbon {
 
 #secret-help p {
   font-size: 13px;
+}
+
+button {
+  cursor: pointer;
+}
+
+:where(button:not(#menu-toggle)) {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--text);
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  background-color: transparent;
+  font-weight: 600;
+}
+
+:where(button:not(#menu-toggle)):hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.skill-pill {
+  padding: 0;
+  min-height: 44px;
+  border-radius: 20px;
+}
+
+.skill-pill-toggle {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: inherit;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: left;
+  font-weight: 600;
+}
+
+.skill-pill-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.08);
 }
 
 body.war-tanks-page * {
@@ -396,6 +548,12 @@ body.war-tanks-page .gameplay-gallery {
   gap: 16px;
 }
 
+@media (max-width: 700px) {
+  body.war-tanks-page .gameplay-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 body.war-tanks-page .gameplay-gallery figure {
   min-width: 0;
   margin: 0;
@@ -420,7 +578,8 @@ body.war-tanks-page .game-container {
 #game-new-tab-btn {
   display: inline-block;
   margin: 10px auto 0;
-  padding: 12px 20px;
+  min-height: 44px;
+  padding: 10px 20px;
   background-color: var(--war-accent);
   color: var(--war-text);
   border: 2px solid var(--war-border);
@@ -452,7 +611,8 @@ body.war-tanks-page .download-section h2 {
 body.war-tanks-page .download-button {
   display: inline-block;
   margin: 12px 0;
-  padding: 14px 22px;
+  min-height: 48px;
+  padding: 12px 22px;
   background-color: var(--war-accent);
   color: var(--war-text);
   border: 2px solid var(--war-border);
@@ -463,7 +623,10 @@ body.war-tanks-page .download-button {
   font-weight: 900;
   letter-spacing: 1px;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 body.war-tanks-page .download-button:hover {
@@ -484,7 +647,7 @@ body.war-tanks-page .download-button span {
 
 body.war-tanks-page .file-info {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -492,6 +655,7 @@ body.war-tanks-page .file-info {
 body.war-tanks-page .back-to-portfolio {
   display: inline-block;
   margin: 10px 0;
+  min-height: 48px;
   padding: 12px 20px;
   background-color: var(--war-accent);
   color: var(--war-text);
@@ -502,7 +666,10 @@ body.war-tanks-page .back-to-portfolio {
   font-size: 16px;
   font-weight: 900;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 body.war-tanks-page .back-to-portfolio:hover {
@@ -536,5 +703,24 @@ body.war-tanks-page .back-to-portfolio:active {
 }
 
 .skill-detail {
-  margin-left: 4px;
+  display: block;
+  padding: 0 14px 10px;
+}
+
+body.war-tanks-page h2 {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+body.war-tanks-page .gameplay-gallery figcaption {
+  line-height: 1.5;
+}
+
+body.war-tanks-page .file-info {
+  font-size: 14px;
+}
+.nintendo-switch-image {
+max-width: 350px;
+  width: 100%;
+  height: auto;
 }
