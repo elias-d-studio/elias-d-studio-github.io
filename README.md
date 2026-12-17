@@ -9,4 +9,4 @@ It also includes a top-down shooter game I made in GDevelop then exported to my 
 - GDevelop game engine
 
 ## Proud of
-How clean and organized the formatting of my website looks and the dark mode and secret themes.
+How clean and organised the formatting of my website looks and the dark mode and secret themes.
